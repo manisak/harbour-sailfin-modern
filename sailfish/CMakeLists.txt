@@ -9,14 +9,13 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../3rdparty/blurhash-qt/CMakeLists.txt")
     set(QML_PLUGIN_PATH ${PROJECT_BINARY_DIR}/plugins CACHE PATH "QML plugin path for blurhash-qt")
     add_subdirectory(../3rdparty/blurhash-qt blurhash-qt)
     set(BLURHASH_AVAILABLE TRUE)
+    set_target_properties(blurhash-qt PROPERTIES
+        LIBRARY_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/plugins/nl/netsoj/chris/blurhash
+        RUNTIME_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/plugins/nl/netsoj/chris/blurhash)
 else()
     message(WARNING "blurhash-qt not found, building without blurhash support")
     set(BLURHASH_AVAILABLE FALSE)
 endif()
-
-set_target_properties(blurhash-qt PROPERTIES
-    LIBRARY_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/plugins/nl/netsoj/chris/blurhash
-    RUNTIME_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/plugins/nl/netsoj/chris/blurhash)
 
 find_package(Qt5 COMPONENTS Gui Qml Quick LinguistTools)
 find_package(SailfishApp 1.0 REQUIRED)
