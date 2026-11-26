@@ -6,7 +6,11 @@ if (FREEDESKTOP_INTEGRATION)
 endif()
 
 if (USE_MLITE)
-    find_package(mlite5 REQUIRED)
+    find_package(mlite5 QUIET)
+    if (NOT mlite5_FOUND)
+        message(WARNING "mlite5 not found, disabling mlite support")
+        set(USE_MLITE OFF)
+    endif()
 endif()
 
 include(GNUInstallDirs)
