@@ -4,8 +4,15 @@ project(harbour-sailfin-modern-sailfish)
 # FIXME: don't hardcode /home/deploy/installroot/
 set(DEPLOY_ROOT /home/deploy/installroot/)
 
-set(QML_PLUGIN_PATH ${PROJECT_BINARY_DIR}/plugins CACHE PATH "QML plugin path for blurhash-qt")
-add_subdirectory(../3rdparty/blurhash-qt blurhash-qt)
+# Blurhash is optional - skip if not available
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../3rdparty/blurhash-qt/CMakeLists.txt")
+    set(QML_PLUGIN_PATH ${PROJECT_BINARY_DIR}/plugins CACHE PATH "QML plugin path for blurhash-qt")
+    add_subdirectory(../3rdparty/blurhash-qt blurhash-qt)
+    set(BLURHASH_AVAILABLE TRUE)
+else()
+    message(WARNING "blurhash-qt not found, building without blurhash support")
+    set(BLURHASH_AVAILABLE FALSE)
+endif()
 
 set_target_properties(blurhash-qt PROPERTIES
     LIBRARY_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/plugins/nl/netsoj/chris/blurhash
@@ -97,13 +104,17 @@ target_link_libraries(harbour-sailfin-modern PRIVATE Qt5::Gui Qt5::Qml Qt5::Quic
 target_compile_definitions(harbour-sailfin-modern
 	PRIVATE $<$<OR:$<CONFIG:Debug>,$<CONFIG:RelWithDebInfo>>:QT_QML_DEBUG>)
 
-add_dependencies(harbour-sailfin-modern blurhash-qt)
+if(BLURHASH_AVAILABLE)
+    add_dependencies(harbour-sailfin-modern blurhash-qt)
+endif()
 
 install(TARGETS harbour-sailfin-modern
 	RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 
-install(DIRECTORY ${PROJECT_BINARY_DIR}/plugins/
-	DESTINATION share/harbour-sailfin-modern/)
+if(BLURHASH_AVAILABLE)
+    install(DIRECTORY ${PROJECT_BINARY_DIR}/plugins/
+	    DESTINATION share/harbour-sailfin-modern/)
+endif()
 install(DIRECTORY qml
 	DESTINATION share/harbour-sailfin-modern
 )
