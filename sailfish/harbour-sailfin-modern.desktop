@@ -1,0 +1,23 @@
+[Desktop Entry]
+Type=Application
+Version=1.1
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-sailfin-modern
+Exec=harbour-sailfin-modern
+Name=Sailfin Modern
+# translation example:
+# your app name in German locale (de)
+#
+# Remember to comment out the following line, if you do not want to use
+# a different app name in German locale (de).
+Name[de] = Sailfin Modern
+Name[nl] = Sailfin Modern
+GenericName=Jellyfin client
+
+Comment=Stream audio and video from your Jellyfin media server - Modern UI Edition
+Categories=AudioVideo;Player
+
+[X-Sailjail]
+Permissions=Internet;Audio
+OrganizationName=com.manisak
+ApplicationName=SailfinModern
