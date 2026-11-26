@@ -30,7 +30,21 @@
 #include <QUrlQuery>
 #include <QString>
 
+// QtConcurrent might not be available on all systems
+#if __has_include(<QtConcurrent/QtConcurrent>)
 #include <QtConcurrent/QtConcurrent>
+#define HAS_QTCONCURRENT 1
+#else
+#define HAS_QTCONCURRENT 0
+// Stub definitions for QtConcurrent
+namespace QtConcurrent {
+    template<typename T>
+    class QFuture {
+    public:
+        void waitForFinished() {}
+    };
+}
+#endif
 
 #include "../apiclient.h"
 #include "jsonconv.h"

@@ -28,7 +28,19 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 #include <QString>
 #include <QSysInfo>
 
+// QtMultimedia might not be available on all systems
+#if __has_include(<QtMultimedia/QMediaPlayer>)
 #include <QtMultimedia/QMediaPlayer>
+#define HAS_QTMULTIMEDIA 1
+#else
+#define HAS_QTMULTIMEDIA 0
+// Stub for QMediaPlayer
+class QMediaPlayer {
+public:
+    enum State { StoppedState, PlayingState, PausedState };
+    enum MediaStatus { NoMedia, Loading, Loaded, Buffering, Buffered, EndOfMedia, InvalidMedia };
+};
+#endif
 
 #include "../dto/deviceprofile.h"
 
